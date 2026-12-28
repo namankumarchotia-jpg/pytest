@@ -1,0 +1,1 @@
+Fixed subtest reports showing double-quoted keyword argument values (for example ``i='10'`` instead of ``i=10``) when the report was serialized and deserialized, as happens when running under pytest-xdist.

@@ -1194,9 +1194,10 @@ def test_serialization() -> None:
     _ = json.dumps(data)
     new_report = pytest_report_from_serializable(data)
     assert new_report is not None
-    assert new_report.context == SubtestContext(
-        msg="custom message", kwargs=dict(i=saferepr(10), a=saferepr(MyEnum.A))
-    )
+    # The deserialized context must match the original exactly: kwargs are
+    # already saferepr()-converted, so they must not be converted again.
+    assert new_report.context == report.context
+    assert new_report.context.kwargs == dict(i=saferepr(10), a=saferepr(MyEnum.A))
 
 
 def test_serialization_xdist(pytester: pytest.Pytester) -> None:  # pragma: no cover
